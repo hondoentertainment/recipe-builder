@@ -1,7 +1,7 @@
 # Large local photo batches — not needed for deployment
 IMG_*.HEIC
 IMG_*.heic
-images/
-output/
+/images/
+/output/
 .browser-profile/
 credentials/

@@ -1,16 +1,28 @@
 {
   "name": "recipe-builder",
   "version": "1.0.0",
-  "description": "Select photos from Google Photos, extract recipes with AI, and export to Word.",
+  "description": "Turn photos of family recipe cards into a searchable, printable cookbook.",
   "scripts": {
     "build": "node scripts/build-public.js",
     "select": "node select_photos_browser.js",
-    "postinstall": "node -e \"if(!process.env.VERCEL) require('child_process').execSync('npx playwright install chromium',{stdio:'inherit'})\""
+    "postinstall": "node -e \"if(!process.env.VERCEL) require('child_process').execSync('npx playwright install chromium',{stdio:'inherit'})\"",
+    "dev": "node scripts/build-public.js && node scripts/dev-server.js",
+    "test": "node --test tests/unit/*.test.js",
+    "test:py": "python -m pytest tests/python",
+    "test:e2e": "playwright test"
   },
-  "keywords": ["recipe", "google-photos", "ocr", "word"],
+  "keywords": [
+    "recipe",
+    "google-photos",
+    "ocr",
+    "word"
+  ],
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
     "playwright": "^1.61.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1"
   }
 }

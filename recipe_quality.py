@@ -21,6 +21,40 @@ def _title_words(title: str) -> list[str]:
     return [w for w in re.split(r"[^A-Za-z]+", title) if len(w) >= 3]
 
 
+COMMON_WORDS = FOOD_WORDS | {
+    "add", "all", "and", "bake", "baking", "beat", "blend", "boil", "bowl",
+    "box", "brown", "can", "chopped", "coconut", "cold", "combine", "cook",
+    "cool", "cover", "cup", "cups", "cut", "degrees", "dough", "drop", "dry",
+    "each", "fold", "for", "from", "graham", "grated", "greased", "heat",
+    "hot", "hours", "inch", "into", "large", "light", "margarine", "melt",
+    "melted", "min", "minutes", "mix", "mixture", "muffin", "nuts", "oats",
+    "ounces", "oven", "over", "package", "pan", "peel", "pineapple", "pinch",
+    "pint", "place", "pound", "pour", "powder", "powdered", "preheat",
+    "press", "remaining", "roll", "serve", "sheet", "sheets", "shortening",
+    "sift", "sifted", "small", "soda", "soft", "spread", "stir", "tablespoon",
+    "tablespoons", "tbsp", "teaspoon", "teaspoons", "the", "then", "together",
+    "top", "toss", "tsp", "until", "warm", "water", "well", "white", "with",
+    "yeast", "yolks",
+}
+
+
+def readability(recipe: Recipe) -> float:
+    """Share of the words (3+ letters) that are ordinary recipe words.
+
+    OCR of handwriting produces letter salad that still has "ingredients" and
+    "steps", so counting lines cannot tell it apart from a real recipe. Real
+    recipes score well above 0.3; letter salad scores near zero.
+    """
+    text = " ".join([*recipe.ingredients, *recipe.instructions])
+    words = [w.lower() for w in _title_words(text)]
+    if len(words) < 5:
+        return 0.0
+    return sum(w in COMMON_WORDS for w in words) / len(words)
+
+
+MIN_READABILITY = 0.25
+
+
 def score_recipe(recipe: Recipe) -> int:
     title = recipe.title.strip()
     alpha = sum(c.isalpha() for c in title)
@@ -75,6 +109,8 @@ def is_garbage(recipe: Recipe) -> bool:
     if sum(c.isalpha() for c in title) < 3:
         return True
     if not recipe.ingredients and not recipe.instructions:
+        return True
+    if readability(recipe) < MIN_READABILITY:
         return True
     return score_recipe(recipe) < 4
 

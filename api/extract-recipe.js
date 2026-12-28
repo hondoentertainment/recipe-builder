@@ -1,4 +1,4 @@
-const SYSTEM_PROMPT = `You are a recipe transcription expert. Analyze the image and determine if it contains a recipe (cookbook page, handwritten recipe card, screenshot, food photo with recipe text, etc.).
+const SYSTEM_PROMPT = `You are a recipe transcription expert. Analyze the image and determine if it contains a recipe (cookbook page, handwritten recipe card, screenshot, etc.).
 
 If the image IS a recipe or contains recipe information, extract it into structured JSON matching this schema:
 {
@@ -9,11 +9,14 @@ If the image IS a recipe or contains recipe information, extract it into structu
   "cook_time": "Cook time if visible, else null",
   "ingredients": ["ingredient with amount"],
   "instructions": ["step by step instructions"],
-  "notes": "Any tips or notes, else empty string",
+  "notes": "Any tips or notes on the page, else empty string",
+  "incomplete": false,
   "is_recipe": true
 }
 
-If the image is NOT a recipe, return:
+Copy only what is written. Keep the amounts, times and temperatures exactly as they appear. Never add an ingredient, amount, step, time or temperature that is not on the page. If words are unreadable or the recipe continues out of view, set "incomplete" to true and say what is missing in "notes".
+
+If the image has no written recipe, including photos of food without recipe text, return:
 {"is_recipe": false, "title": "", "description": "Not a recipe image", "ingredients": [], "instructions": [], "notes": ""}
 
 Return ONLY valid JSON, no markdown fences.`;
@@ -23,16 +26,43 @@ const ALLOWED_ORIGINS = [
   "https://recipe-builder.vercel.app",
   "http://127.0.0.1:3847",
   "http://localhost:3847",
+  "http://127.0.0.1:4173",
+  "http://localhost:4173",
 ];
 
-const MAX_BODY_BYTES = 10 * 1024 * 1024;
+// Vercel rejects request bodies over 4.5 MB, so the page shrinks photos first.
+const MAX_IMAGE_CHARS = 4 * 1024 * 1024;
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+
+// Best-effort limit on the paid API. It resets when the function restarts and
+// is counted per instance, so also set a spending cap with the provider.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 30;
+const hits = new Map();
+
+function overLimit(ip, now = Date.now()) {
+  if (hits.size > 5000) hits.clear();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_PER_WINDOW) return true;
+  hits.set(ip, [...recent, now]);
+  return false;
+}
 
 function parseJsonResponse(text) {
   let cleaned = (text || "").trim();
   if (cleaned.startsWith("```")) {
     cleaned = cleaned.replace(/^```(?:json)?\s*/, "").replace(/\s*```$/, "");
   }
-  return JSON.parse(cleaned);
+  const data = JSON.parse(cleaned);
+  const list = (v) => (Array.isArray(v) ? v.filter(Boolean).map(String) : []);
+  return {
+    ...data,
+    title: String(data.title || ""),
+    ingredients: list(data.ingredients),
+    instructions: list(data.instructions),
+    is_recipe: data.is_recipe !== false,
+    incomplete: data.incomplete === true,
+  };
 }
 
 function getAllowedOrigin(req) {
@@ -40,6 +70,8 @@ function getAllowedOrigin(req) {
   if (configured) return configured;
 
   const origin = req.headers.origin || "";
+  // Preview deployments: the page and this function share a host.
+  if (origin && origin === `https://${req.headers.host}`) return origin;
   if (ALLOWED_ORIGINS.includes(origin)) return origin;
 
   return ALLOWED_ORIGINS[0];
@@ -60,9 +92,14 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
+  // Browsers always send Origin on a POST. The local command line sends none.
+  if (req.headers.origin && req.headers.origin !== allowedOrigin) {
+    return res.status(403).json({ error: "Origin not allowed" });
+  }
+
   const apiKey = (process.env.OPENAI_API_KEY || "").trim();
   if (!apiKey) {
-    return res.status(500).json({ error: "Service not configured" });
+    return res.status(500).json({ error: "Photo reading is not set up on this site" });
   }
 
   try {
@@ -72,8 +109,18 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: "Missing imageBase64" });
     }
 
-    if (imageBase64.length > MAX_BODY_BYTES) {
+    if (!IMAGE_TYPES.includes(mimeType)) {
+      return res.status(415).json({ error: "Unsupported image type" });
+    }
+
+    if (imageBase64.length > MAX_IMAGE_CHARS) {
       return res.status(413).json({ error: "Image too large" });
+    }
+
+    const ip = String(req.headers["x-forwarded-for"] || "unknown").split(",")[0].trim();
+    if (overLimit(ip)) {
+      res.setHeader("Retry-After", "60");
+      return res.status(429).json({ error: "Too many photos at once. Try again in a few minutes" });
     }
 
     const response = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -83,7 +130,7 @@ module.exports = async function handler(req, res) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "gpt-4o-mini",
+        model: process.env.OPENAI_MODEL || "gpt-4o-mini",
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
           {
@@ -91,13 +138,13 @@ module.exports = async function handler(req, res) {
             content: [
               {
                 type: "text",
-                text: "Extract the recipe from this image. If it's a food photo without written recipe text, infer a plausible recipe based on what you see.",
+                text: "Transcribe the recipe in this image.",
               },
               {
                 type: "image_url",
                 image_url: {
                   url: `data:${mimeType};base64,${imageBase64}`,
-                  detail: "auto",
+                  detail: "high",
                 },
               },
             ],

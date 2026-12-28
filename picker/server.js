@@ -51,7 +51,6 @@ function readBody(req) {
 
 function createServer() {
   return http.createServer(async (req, res) => {
-    res.setHeader("Access-Control-Allow-Origin", "*");
     const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
 
     if (req.method === "GET" && url.pathname === "/api/photos") {
@@ -98,6 +97,10 @@ function createServer() {
       "/picker.css": "picker.css",
       "/picker.js": "picker.js",
     };
+
+    if (url.pathname === "/lib.js") {
+      return serveStatic(res, path.join(PICKER_DIR, "..", "recipes", "lib.js"), "application/javascript");
+    }
 
     const file = routes[url.pathname];
     if (file) {

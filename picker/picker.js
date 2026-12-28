@@ -5,9 +5,13 @@ let currentAlbum = null;
 let searchQuery = "";
 let lightboxIndex = -1;
 
-const IS_LOCAL_PICKER = ["127.0.0.1", "localhost"].includes(window.location.hostname);
+// The Python pipeline serves this page on port 3847 with a Google Photos API
+// behind it. Everywhere else, people upload their own photos.
 const USE_LOCAL_SELECTION =
-  IS_LOCAL_PICKER && (typeof DEMO_MODE === "undefined" || !DEMO_MODE);
+  ["127.0.0.1", "localhost"].includes(window.location.hostname) && window.location.port === "3847";
+const MAX_UPLOAD_EDGE = 1600;
+const SAVED_PHOTO_EDGE = 900;
+const { escapeHtml, uniqueId } = window.RecipeLib;
 const EXTRACT_DELAY_MS = 3500;
 
 const $ = (id) => document.getElementById(id);
@@ -108,6 +112,13 @@ function renderGrid() {
 
   loading.classList.add("hidden");
 
+  document.body.classList.toggle("no-photos", !photos.length);
+  $("empty-title").textContent = photos.length ? "No photos in this view" : "Add a photo of a recipe";
+  $("empty-text").textContent = photos.length
+    ? "Try another filter or search."
+    : "Photograph a recipe card or cookbook page, or try the sample card to see how it works.";
+  $("empty-actions").classList.toggle("hidden", photos.length > 0 || USE_LOCAL_SELECTION);
+
   if (!photos.length) {
     empty.classList.remove("hidden");
     tray.classList.add("hidden");
@@ -132,7 +143,7 @@ function renderGrid() {
     card.title = photo.filename || photo.album || `Photo ${i + 1}`;
 
     card.innerHTML = `
-      <img src="${photo.thumb || photo.src}" alt="" loading="lazy" />
+      <img src="${escapeHtml(photo.thumb || photo.src)}" alt="${escapeHtml(photo.filename || "")}" loading="lazy" />
       <span class="check" aria-hidden="true">✓</span>
       <span class="index"></span>
       <span class="preview-hint">Preview</span>
@@ -209,6 +220,15 @@ function closeLightbox() {
 }
 
 async function loadPhotos() {
+  if (!USE_LOCAL_SELECTION) {
+    loading.classList.add("hidden");
+    $("btn-load-more").classList.add("hidden");
+    renderAlbums([]);
+    updateCounts();
+    statusEl.textContent = "Photos you add stay in this browser until you extract them";
+    setFilter("all");
+    return;
+  }
   loading.classList.remove("hidden");
   empty.classList.add("hidden");
   statusEl.textContent = "Loading library…";
@@ -278,25 +298,20 @@ async function submitCancel() {
   updateUI();
 }
 
-function slugify(text) {
-  return String(text || "recipe")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 60) || "recipe";
-}
-
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function blobToBase64(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result.split(",")[1]);
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
+/** Shrink a photo to a JPEG data URL. Phone photos are too large to send or store whole. */
+async function photoToDataUrl(blob, maxEdge, quality) {
+  const bitmap = await createImageBitmap(blob, { imageOrientation: "from-image" });
+  const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return canvas.toDataURL("image/jpeg", quality);
 }
 
 function showExtractModal(total) {
@@ -334,7 +349,9 @@ async function fetchImageBlob(photo) {
 
 async function extractRecipeFromPhoto(photo, index) {
   const blob = await fetchImageBlob(photo);
-  const b64 = await blobToBase64(blob);
+  const upload = await photoToDataUrl(blob, MAX_UPLOAD_EDGE, 0.85).catch(() => {
+    throw new Error("this browser can't open that image type");
+  });
   const filename = photo.filename || `photo-${index + 1}.jpg`;
 
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -342,8 +359,8 @@ async function extractRecipeFromPhoto(photo, index) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        imageBase64: b64,
-        mimeType: blob.type || "image/jpeg",
+        imageBase64: upload.split(",")[1],
+        mimeType: "image/jpeg",
         filename,
       }),
     });
@@ -355,13 +372,27 @@ async function extractRecipeFromPhoto(photo, index) {
     }
 
     if (!apiRes.ok) {
-      throw new Error(`API error ${apiRes.status}`);
+      const { error } = await apiRes.json().catch(() => ({}));
+      throw new Error(error || `the reader returned an error (${apiRes.status})`);
     }
 
-    return apiRes.json();
+    return { ...(await apiRes.json()), photo: await photoToDataUrl(blob, SAVED_PHOTO_EDGE, 0.75) };
   }
 
   throw new Error("Rate limit exceeded");
+}
+
+/** Ids already used by the library, so a new "Pancakes" never replaces an old one. */
+async function knownRecipeIds() {
+  const ids = [];
+  try {
+    ids.push(...JSON.parse(localStorage.getItem("savedRecipes") || "[]").map((r) => r.id));
+    const catalog = await (await fetch("/recipes/data/catalog.json")).json();
+    ids.push(...catalog.recipes.map((r) => r.id));
+  } catch {
+    /* the library is optional here */
+  }
+  return ids;
 }
 
 async function extractSelectedRecipes() {
@@ -371,6 +402,8 @@ async function extractSelectedRecipes() {
   $("btn-confirm").disabled = true;
   showExtractModal(items.length);
   const results = [];
+  const failures = [];
+  const takenIds = await knownRecipeIds();
 
   for (let i = 0; i < items.length; i++) {
     const photo = items[i];
@@ -380,7 +413,7 @@ async function extractSelectedRecipes() {
       const data = await extractRecipeFromPhoto(photo, i);
       if (data.is_recipe !== false && data.title) {
         results.push({
-          id: slugify(data.title) + (i ? `-${i}` : ""),
+          id: uniqueId(data.title, [...takenIds, ...results.map((r) => r.id)]),
           title: data.title,
           description: data.description || "",
           servings: data.servings,
@@ -390,15 +423,17 @@ async function extractSelectedRecipes() {
           instructions: data.instructions || [],
           notes: data.notes || "",
           source_image: photo.filename || "",
-          image: photo.src || photo.thumb,
+          image: data.photo,
+          incomplete: data.incomplete === true,
+          tags: [],
           quality: "extracted",
-          score: 10,
         });
         appendExtractLog(`✓ ${data.title}`, "ok");
       } else {
         appendExtractLog(`– Skipped (not a recipe): ${photo.filename || "photo"}`, "muted");
       }
     } catch (err) {
+      failures.push(err.message);
       appendExtractLog(`✗ ${photo.filename || "photo"}: ${err.message}`, "err");
     }
 
@@ -409,17 +444,18 @@ async function extractSelectedRecipes() {
   $("btn-confirm").disabled = false;
 
   if (!results.length) {
-    statusEl.textContent = "No recipes extracted — try different photos";
+    const reason = failures.length ? `Couldn't read the photos: ${failures[0]}.` : "No recipe text found in those photos.";
+    statusEl.textContent = reason;
+    viewSubtitle.textContent = `${reason} You can also type a recipe in from the library.`;
     return;
   }
 
-  sessionStorage.setItem("sessionRecipes", JSON.stringify(results));
   try {
-    const saved = JSON.parse(localStorage.getItem("savedRecipes") || "[]");
-    const byId = new Map(saved.map((r) => [r.id, r]));
-    for (const recipe of results) byId.set(recipe.id, recipe);
-    localStorage.setItem("savedRecipes", JSON.stringify([...byId.values()]));
-  } catch (_) {}
+    sessionStorage.setItem("sessionRecipes", JSON.stringify(results));
+  } catch {
+    // Photos are the bulk of it. Keep the words if the browser is short of room.
+    sessionStorage.setItem("sessionRecipes", JSON.stringify(results.map((r) => ({ ...r, image: null }))));
+  }
   statusEl.textContent = `${results.length} recipe(s) extracted — opening library…`;
   window.location.href = "/recipes/?session=1";
 }
@@ -511,6 +547,20 @@ $("lightbox-select").addEventListener("click", () => {
   if (photo) togglePhoto(photo);
 });
 
+$("btn-empty-upload").addEventListener("click", () => $("file-upload").click());
+$("btn-sample").addEventListener("click", () => {
+  photos.unshift({
+    id: "sample",
+    thumb: "/recipes/images/IMG_9907.jpg",
+    src: "/recipes/images/IMG_9907.jpg",
+    filename: "Sample recipe card",
+    category: "recipes",
+    source: "recipes",
+  });
+  updateCounts();
+  setFilter("all");
+});
+
 document.addEventListener("keydown", (e) => {
   if (lightbox.classList.contains("hidden")) return;
   if (e.key === "Escape") closeLightbox();
@@ -519,4 +569,4 @@ document.addEventListener("keydown", (e) => {
 });
 
 loadPhotos();
-setInterval(pollPhotos, 2000);
+if (USE_LOCAL_SELECTION) setInterval(pollPhotos, 2000);
