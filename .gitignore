@@ -29,3 +29,10 @@ Thumbs.db
 # Vercel
 .vercel
 photos_manifest.json
+
+# Built by npm run build
+/public/recipes/
+/public/picker/
+/test-results/
+/playwright-report/
+.pytest_cache/

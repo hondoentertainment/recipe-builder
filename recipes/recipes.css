@@ -87,7 +87,8 @@ a:hover { text-decoration: underline; }
   text-decoration: none;
 }
 
-.sidebar label {
+.sidebar label,
+.sidebar-label {
   display: block;
   font-size: 0.7rem;
   text-transform: uppercase;
@@ -500,4 +501,76 @@ a:hover { text-decoration: underline; }
     height: auto;
   }
   .main { padding: 20px 16px 40px; }
+}
+
+.card h3 a { color: inherit; }
+.topbar { flex-wrap: wrap; }
+.topbar-actions { flex-wrap: wrap; }
+
+.detail-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4px; }
+.detail-hero:not(:has(img)) { display: none; }
+
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.scale { display: flex; gap: 4px; }
+.scale-btn {
+  min-width: 44px;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.scale-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.scale-note { font-size: 0.85rem; margin-bottom: 10px; }
+.muted { color: var(--muted); }
+
+.panel ul.checks { list-style: none; padding-left: 0; }
+.checks label { cursor: pointer; }
+.checks input { width: 1.1em; height: 1.1em; vertical-align: -0.15em; accent-color: var(--accent); }
+.checks input:checked + span { color: var(--muted); text-decoration: line-through; }
+.cooking { font-size: 1.15rem; }
+#shopping-view .panel { margin-top: 16px; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 600;
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--sidebar);
+  color: var(--sidebar-text);
+  box-shadow: var(--shadow);
+}
+
+.cookbook { display: none; }
+
+@media print {
+  .toast { display: none; }
+  .printing-cookbook .app { display: none; }
+  .printing-cookbook .cookbook { display: block; }
+  .cookbook article { break-before: page; }
+  .cookbook h1, .cookbook h2 { margin-bottom: 12px; }
+  .cookbook h3 { margin: 16px 0 8px; }
+  .cookbook ul, .cookbook ol { padding-left: 1.4rem; line-height: 1.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+body:not([data-view="grid"]) .topbar-actions { display: none; }
+
+@media (max-width: 900px) {
+  body:not([data-view="grid"]) .filters { display: none; }
+  .sidebar { padding: 14px 16px; }
+  .brand { margin-bottom: 8px; padding-bottom: 8px; }
+  .site-nav, .sidebar .filter-chips { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; }
+  .site-nav .nav-link, .sidebar .chip { flex: none; margin: 0; }
 }

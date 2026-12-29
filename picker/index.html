@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Select Google Photos — Recipe Builder</title>
+  <title>Add recipes from photos — Recipe Builder</title>
   <link rel="stylesheet" href="picker.css" />
 </head>
 <body>
@@ -13,7 +13,7 @@
         <span class="logo">🍳</span>
         <div>
           <strong>Recipe Builder</strong>
-          <span class="brand-sub">Google Photos</span>
+          <span class="brand-sub">Add from photos</span>
         </div>
       </div>
 
@@ -75,13 +75,17 @@
 
       <div id="loading" class="state-panel">
         <div class="spinner"></div>
-        <p>Loading photos from Google Photos…</p>
+        <p>Loading photos…</p>
       </div>
 
       <div id="empty" class="state-panel hidden">
         <div class="empty-icon">📷</div>
-        <p><strong>No photos in this view</strong></p>
-        <p class="muted">Try another album or load more from your library.</p>
+        <p><strong id="empty-title">Add a photo of a recipe</strong></p>
+        <p class="muted" id="empty-text"></p>
+        <div class="empty-actions" id="empty-actions">
+          <button id="btn-empty-upload" class="btn btn-primary" type="button">Upload photos</button>
+          <button id="btn-sample" class="btn btn-ghost" type="button">Try a sample card</button>
+        </div>
       </div>
 
       <main id="grid" class="grid" role="listbox" aria-label="Photo grid" aria-multiselectable="true"></main>
@@ -122,6 +126,7 @@
     </div>
   </div>
 
+  <script src="lib.js"></script>
   <script src="picker.js"></script>
 </body>
 </html>

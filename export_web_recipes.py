@@ -4,10 +4,9 @@ from __future__ import annotations
 
 import json
 import re
-import shutil
-import sys
-from dataclasses import asdict
-from pathlib import Path
+from datetime import datetime
+
+from PIL import Image, ImageOps
 
 import config
 from recipes_data import CURATED
@@ -80,6 +79,8 @@ def recipe_to_web(recipe: Recipe, quality: str, recipe_id: str | None = None) ->
         "instructions": recipe.instructions,
         "notes": recipe.notes,
         "source_image": image_name,
+        "more_images": [f"/recipes/images/{name}" for name in recipe.more_images],
+        "incomplete": recipe.incomplete,
         "image": f"/recipes/images/{image_name}" if image_name else None,
         "quality": quality,
         "score": score_recipe(recipe),
@@ -87,14 +88,22 @@ def recipe_to_web(recipe: Recipe, quality: str, recipe_id: str | None = None) ->
     }
 
 
+WEB_IMAGE_MAX = 1600
+
+
 def copy_image(filename: str, seen: set[str]) -> None:
+    """Save a web-sized copy. Existing web images are kept: they were turned upright by hand."""
     if not filename or filename in seen:
         return
     src = config.IMAGES_DIR / filename
-    if not src.exists():
+    dest = IMAGES_DIR / filename
+    if dest.exists() or not src.exists():
         return
     IMAGES_DIR.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(src, IMAGES_DIR / filename)
+    with Image.open(src) as img:
+        web = ImageOps.exif_transpose(img).convert("RGB")
+        web.thumbnail((WEB_IMAGE_MAX, WEB_IMAGE_MAX))
+        web.save(dest, "JPEG", quality=82)
     seen.add(filename)
 
 
@@ -109,16 +118,18 @@ def build_catalog() -> list[dict]:
             rid = f"{rid}-{len(seen_ids)}"
         seen_ids.add(rid)
         catalog.append(recipe_to_web(recipe, "curated", rid))
-        copy_image(recipe.source_image, seen_images)
+        for name in [recipe.source_image, *recipe.more_images]:
+            copy_image(name, seen_images)
 
     cleaned_path = config.OUTPUT_DIR / "recipes_from_img.json"
     if cleaned_path.exists():
         all_recipes = load_recipes_json(cleaned_path)
         cleaned, partial, _ = filter_recipes(all_recipes)
         curated_titles = {r.title for r in CURATED}
+        transcribed = {name for r in CURATED for name in [r.source_image, *r.more_images]}
 
         for recipe in cleaned:
-            if recipe.title in curated_titles:
+            if recipe.title in curated_titles or recipe.source_image in transcribed:
                 continue
             rid = slugify(recipe.title)
             base = rid
@@ -131,7 +142,7 @@ def build_catalog() -> list[dict]:
             copy_image(recipe.source_image, seen_images)
 
         for recipe in partial[:8]:
-            if recipe.title in curated_titles:
+            if recipe.title in curated_titles or recipe.source_image in transcribed:
                 continue
             rid = slugify(recipe.title)
             base = rid
@@ -146,7 +157,8 @@ def build_catalog() -> list[dict]:
     catalog.sort(
         key=lambda r: (
             -{"curated": 3, "cleaned": 2, "review": 1, "extracted": 2}.get(r["quality"], 0),
-            -r["score"],
+            r["incomplete"],
+            r["title"].lower(),
         )
     )
     return catalog
@@ -157,13 +169,13 @@ def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     payload = {
-        "generated": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+        "generated": datetime.now().isoformat(timespec="seconds"),
         "count": len(catalog),
         "recipes": catalog,
     }
 
     out = DATA_DIR / "catalog.json"
-    out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    out.write_text(json.dumps(payload, indent=2), encoding="utf-8", newline="\n")
     print(f"Exported {len(catalog)} recipes to {out}")
     print(f"Images in {IMAGES_DIR}")
 

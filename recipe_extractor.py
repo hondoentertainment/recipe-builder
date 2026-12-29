@@ -18,7 +18,9 @@ try:
     import pytesseract
     from PIL import Image
 
-    pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    _WINDOWS_TESSERACT = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
+    if _WINDOWS_TESSERACT.exists():
+        pytesseract.pytesseract.tesseract_cmd = str(_WINDOWS_TESSERACT)
     HAS_OCR = True
 except ImportError:
     HAS_OCR = False
@@ -37,6 +39,8 @@ class Recipe:
     source_image: str = ""
     is_recipe: bool = True
     tags: list[str] = field(default_factory=list)
+    more_images: list[str] = field(default_factory=list)
+    incomplete: bool = False
 
     @classmethod
     def from_dict(cls, data: dict, source_image: str = "") -> "Recipe":
@@ -52,6 +56,8 @@ class Recipe:
             source_image=source_image or data.get("source_image") or "",
             is_recipe=data.get("is_recipe", True),
             tags=list(data.get("tags") or []),
+            more_images=list(data.get("more_images") or []),
+            incomplete=bool(data.get("incomplete", False)),
         )
 
 

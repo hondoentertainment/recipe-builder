@@ -1,72 +1,253 @@
 {
-  "generated": "2026-07-09T06:29:02",
-  "count": 30,
+  "generated": "2026-12-28T16:01:14",
+  "count": 19,
   "recipes": [
     {
-      "id": "orange-oatmeal-cookies",
-      "title": "Orange Oatmeal Cookies",
-      "description": "Vintage cookbook cookie recipe with oats, nuts, and candied orange peel.",
-      "servings": "About 4 dozen",
-      "prep_time": "20 minutes",
-      "cook_time": "10\u201312 minutes",
+      "id": "bailey-s-cake",
+      "title": "Bailey's Cake",
+      "description": "Irish cream cake that starts from a yellow cake mix.",
+      "servings": null,
+      "prep_time": null,
+      "cook_time": "50 to 60 minutes",
       "ingredients": [
-        "2 cups sifted enriched flour",
-        "1 teaspoon baking soda",
-        "1 teaspoon salt",
-        "1 cup shortening",
-        "1 cup sugar",
-        "1/2 cup brown sugar, firmly packed",
-        "2 eggs",
-        "1 teaspoon vanilla",
-        "2 cups rolled oats",
-        "1 cup chopped nuts",
-        "1/2 cup candied orange peel or orange zest"
+        "1 box yellow cake mix",
+        "1 small box instant vanilla pudding",
+        "4 eggs",
+        "1/2 cup oil",
+        "1 cup Baileys or Emmets Irish cream"
       ],
       "instructions": [
-        "Sift together flour, baking soda, and salt.",
-        "Cream shortening with white and brown sugars until light.",
-        "Beat in eggs and vanilla.",
-        "Stir in dry ingredients, oats, nuts, and orange peel.",
-        "Drop by rounded teaspoonfuls onto greased baking sheets.",
-        "Bake at 375\u00b0F until lightly browned, about 10\u201312 minutes.",
-        "Cool on racks before storing."
+        "Process (mix) a lot.",
+        "Bake at 350\u00b0F until done, 50 to 60 minutes."
       ],
-      "notes": "Corrected from IMG_9791 (OCR misread title as 'Orange Goimeal Cookies').",
-      "source_image": "IMG_9791.jpg",
-      "image": "/recipes/images/IMG_9791.jpg",
+      "notes": "Signed Lollie. The card does not give a pan size.",
+      "source_image": "IMG_9816.jpg",
+      "more_images": [],
+      "incomplete": false,
+      "image": "/recipes/images/IMG_9816.jpg",
       "quality": "curated",
-      "score": 15,
+      "score": 11,
       "tags": [
+        "cake",
         "dessert",
+        "baking"
+      ]
+    },
+    {
+      "id": "cranberry-muffins-with-butter-sauce",
+      "title": "Cranberry Muffins with Butter Sauce",
+      "description": "Whole-cranberry muffins with a vanilla butter sauce, from Natalie's kitchen.",
+      "servings": null,
+      "prep_time": null,
+      "cook_time": "25 minutes",
+      "ingredients": [
+        "3 tablespoons melted butter",
+        "1 cup sugar",
+        "1/2 cup water",
+        "1/2 cup Carnation milk",
+        "2 cups flour",
+        "1 teaspoon soda",
+        "2 cups whole cranberries",
+        "Sauce: 1/2 cup butter",
+        "Sauce: 1 cup sugar",
+        "Sauce: 1/2 cup Carnation milk",
+        "Sauce: 1 teaspoon vanilla"
+      ],
+      "instructions": [
+        "Bake the muffins 25 minutes at 350\u00b0F."
+      ],
+      "notes": "The card gives no mixing directions for the muffins and no directions for the sauce.",
+      "source_image": "IMG_9906.jpg",
+      "more_images": [],
+      "incomplete": false,
+      "image": "/recipes/images/IMG_9906.jpg",
+      "quality": "curated",
+      "score": 12,
+      "tags": [
+        "muffins",
+        "breakfast",
+        "baking"
+      ]
+    },
+    {
+      "id": "graham-cracker-bars",
+      "title": "Graham Cracker Bars",
+      "description": "Ruth's no-bake graham and marshmallow bars with a chocolate peanut butter topping.",
+      "servings": "One 9 x 13 pan",
+      "prep_time": null,
+      "cook_time": null,
+      "ingredients": [
+        "2 eggs",
+        "1 cup sugar",
+        "3/4 cup margarine",
+        "2 1/2 cups graham crackers, crushed",
+        "1/2 cup nuts",
+        "2 cups marshmallows",
+        "1/2 cup fine coconut (second card only)",
+        "1 large package chocolate chips",
+        "3 tablespoons peanut butter"
+      ],
+      "instructions": [
+        "Mix the eggs, sugar and margarine in a saucepan. Cook 2 minutes on low, stirring constantly so it doesn't scorch. Cool.",
+        "Mix the graham crackers, nuts and marshmallows (and the coconut, if using).",
+        "Mix all together and press in a 9 x 13 pan.",
+        "For the topping, melt the chocolate chips and peanut butter in the microwave. Spread over the bars."
+      ],
+      "notes": "Two cards for the same recipe. The second adds 1/2 cup fine coconut and uses colored marshmallows. \u201cSpread over the bars\u201d is implied, not written.",
+      "source_image": "IMG_9848.jpg",
+      "more_images": [
+        "/recipes/images/IMG_9861.jpg"
+      ],
+      "incomplete": false,
+      "image": "/recipes/images/IMG_9848.jpg",
+      "quality": "curated",
+      "score": 12,
+      "tags": [
+        "bars",
+        "dessert",
+        "no-bake"
+      ]
+    },
+    {
+      "id": "graham-muffins",
+      "title": "Graham Muffins",
+      "description": "Graham flour muffins with sour cream, baked in a quick oven.",
+      "servings": null,
+      "prep_time": null,
+      "cook_time": "20 minutes",
+      "ingredients": [
+        "1/2 cup sugar",
+        "2 eggs",
+        "Pinch of salt",
+        "1 cup white flour",
+        "1 cup graham flour",
+        "1/2 cup sour cream or 1 tablespoon butter",
+        "1 teaspoon soda"
+      ],
+      "instructions": [
+        "Bake in muffin tins or cupcake shells in a quick oven, 425\u00b0F, for 20 minutes."
+      ],
+      "notes": "The card says you may substitute 1 cup sweet milk and 2 teaspoons baking powder; it reads as replacing the sour cream and soda. It gives no mixing directions.",
+      "source_image": "IMG_9855.jpg",
+      "more_images": [],
+      "incomplete": false,
+      "image": "/recipes/images/IMG_9855.jpg",
+      "quality": "curated",
+      "score": 10,
+      "tags": [
+        "muffins",
+        "breakfast",
+        "baking"
+      ]
+    },
+    {
+      "id": "lemon-muffins",
+      "title": "Lemon Muffins",
+      "description": "Light lemon muffins raised with beaten egg whites. From Household's Kitchen.",
+      "servings": null,
+      "prep_time": null,
+      "cook_time": "About 20 minutes",
+      "ingredients": [
+        "1/2 cup butter or other shortening",
+        "1/2 cup sugar",
+        "2 egg yolks, well beaten",
+        "1 cup sifted enriched flour",
+        "1 teaspoon baking powder",
+        "1/2 teaspoon salt",
+        "1/4 cup lemon juice",
+        "2 egg whites, stiffly beaten",
+        "1 teaspoon grated lemon rind"
+      ],
+      "instructions": [
+        "Cream the butter or other shortening and sugar until smooth.",
+        "Add the egg yolks. Beat until light.",
+        "Sift together the flour, baking powder and salt.",
+        "Add the lemon juice alternately with the flour to the first mixture. Mix thoroughly after each addition (do not over mix).",
+        "Fold in the stiffly beaten egg whites and grated lemon rind.",
+        "Fill well-oiled muffin pans 3/4 full.",
+        "Bake in a moderate oven (375\u00b0F) about 20 minutes."
+      ],
+      "notes": "",
+      "source_image": "IMG_9829.jpg",
+      "more_images": [],
+      "incomplete": false,
+      "image": "/recipes/images/IMG_9829.jpg",
+      "quality": "curated",
+      "score": 13,
+      "tags": [
+        "muffins",
+        "breakfast",
+        "baking"
+      ]
+    },
+    {
+      "id": "melting-moments",
+      "title": "Melting Moments",
+      "description": "Cornstarch butter cookies with an orange glaze.",
+      "servings": "3 1/2 dozen",
+      "prep_time": null,
+      "cook_time": "8 to 10 minutes",
+      "ingredients": [
+        "1 cup butter, softened",
+        "2 cups confectioners' sugar, divided",
+        "1 1/4 cups all-purpose flour",
+        "3/4 cup cornstarch",
+        "3 tablespoons orange juice",
+        "Grated orange peel (optional)"
+      ],
+      "instructions": [
+        "In a bowl, cream the butter and 1/2 cup of the confectioners' sugar until light and fluffy.",
+        "Beat in the flour and cornstarch until well mixed.",
+        "Wrap and refrigerate the dough at least 2 hours.",
+        "Preheat oven to 325\u00b0F.",
+        "Roll dough into 1-inch balls and place on ungreased cookie sheets.",
+        "Bake 8 to 10 minutes, or until firm but golden. Cool completely.",
+        "Meanwhile, in a small bowl, mix the remaining confectioners' sugar with the orange juice.",
+        "When the cookies are cool, place waxed paper under the racks to catch drips and spoon on the glaze.",
+        "Grate orange peel onto the glaze if desired. Let dry on racks."
+      ],
+      "notes": "The card lists 85 calories each. The oven temperature is written over a correction and reads as 325\u00b0F.",
+      "source_image": "IMG_9811.jpg",
+      "more_images": [
+        "/recipes/images/IMG_9812.jpg"
+      ],
+      "incomplete": false,
+      "image": "/recipes/images/IMG_9811.jpg",
+      "quality": "curated",
+      "score": 12,
+      "tags": [
         "cookies",
+        "dessert",
         "baking"
       ]
     },
     {
       "id": "orange-french-toast",
       "title": "Orange French Toast",
-      "description": "Breakfast French toast with orange juice, cinnamon, and lemon.",
-      "servings": "4",
-      "prep_time": "10 minutes",
-      "cook_time": "15 minutes",
+      "description": "French toast dipped in orange juice and egg, served with warm honey. From Household's Kitchen.",
+      "servings": null,
+      "prep_time": null,
+      "cook_time": null,
       "ingredients": [
         "2 eggs, well beaten",
-        "1/2 teaspoon salt",
-        "3/4 cup orange juice",
-        "1/2 teaspoon cinnamon",
-        "1/2 cup sugar",
-        "1/4 cup lemon juice",
-        "3 tablespoons butter, melted",
-        "8 slices enriched white bread"
+        "2/3 cup orange juice",
+        "1/4 teaspoon cinnamon",
+        "2 teaspoons grated orange rind",
+        "1/4 teaspoon salt",
+        "8 slices enriched white bread",
+        "3 tablespoons butter or vitaminized margarine",
+        "Warm honey"
       ],
       "instructions": [
-        "Beat eggs with salt, orange juice, cinnamon, sugar, lemon juice, and melted butter.",
-        "Dip bread slices in the mixture, coating both sides.",
-        "Cook on a lightly greased griddle or skillet over medium heat until golden on each side.",
-        "Serve warm with syrup or powdered sugar."
+        "Combine the first five ingredients.",
+        "Cut the slices of bread in half. Dip in the egg mixture.",
+        "Fry in hot butter or margarine until golden brown on both sides.",
+        "Serve hot with warm honey."
       ],
-      "notes": "Corrected from IMG_9829.",
+      "notes": "",
       "source_image": "IMG_9829.jpg",
+      "more_images": [],
+      "incomplete": false,
       "image": "/recipes/images/IMG_9829.jpg",
       "quality": "curated",
       "score": 15,
@@ -76,863 +257,405 @@
       ]
     },
     {
-      "id": "garlic-oil-salad-with-egg",
-      "title": "Garlic Oil Salad with Egg",
-      "description": "Green salad dressed with garlic oil and topped with egg and croutons.",
-      "servings": "4 to 6",
-      "prep_time": "15 minutes",
-      "cook_time": "0 minutes",
+      "id": "orange-oatmeal-cookies",
+      "title": "Orange Oatmeal Cookies",
+      "description": "A big-batch orange and nutmeg oatmeal cookie, clipped from Electricity on the Farm, April 1958.",
+      "servings": "About 4 1/2 dozen",
+      "prep_time": null,
+      "cook_time": "12 to 15 minutes",
       "ingredients": [
-        "Mixed salad greens",
+        "2 cups sifted enriched flour",
+        "2 cups sugar",
+        "4 teaspoons baking powder",
+        "1 teaspoon salt",
+        "1 teaspoon nutmeg",
+        "1 cup soft shortening",
+        "2 eggs",
+        "1/4 cup grated orange peel",
+        "2 tablespoons orange juice",
+        "3 cups quick-cooking rolled oats"
+      ],
+      "instructions": [
+        "Mix and sift the first 5 ingredients.",
+        "Add all remaining ingredients except the rolled oats.",
+        "Beat smooth.",
+        "Blend in the rolled oats (dough will be thick).",
+        "Drop by measuring tablespoonfuls, about 3 inches apart, on greased baking sheets.",
+        "Bake at 375\u00b0F for 12 to 15 minutes.",
+        "Cool on wire racks."
+      ],
+      "notes": "",
+      "source_image": "IMG_9791.jpg",
+      "more_images": [],
+      "incomplete": false,
+      "image": "/recipes/images/IMG_9791.jpg",
+      "quality": "curated",
+      "score": 15,
+      "tags": [
+        "cookies",
+        "dessert",
+        "baking"
+      ]
+    },
+    {
+      "id": "oven-beef-stew",
+      "title": "Oven Beef Stew",
+      "description": "Stew that bakes covered for five hours.",
+      "servings": null,
+      "prep_time": null,
+      "cook_time": "5 hours",
+      "ingredients": [
+        "1 cup potatoes",
+        "1 cup carrots",
+        "1 cup celery",
+        "1 pint stewed tomatoes",
+        "1 1/2 teaspoons sugar",
+        "2 medium onions",
+        "1/2 slice bread, broken up",
+        "1 pound stew meat",
+        "1 1/2 teaspoons tapioca"
+      ],
+      "instructions": [
+        "Bake at 250\u00b0F for 5 hours. Do not remove the cover."
+      ],
+      "notes": "Can use any vegetables. The tapioca unit is hard to read; teaspoons is the best reading.",
+      "source_image": "IMG_9890.jpg",
+      "more_images": [],
+      "incomplete": false,
+      "image": "/recipes/images/IMG_9890.jpg",
+      "quality": "curated",
+      "score": 11,
+      "tags": [
+        "dinner",
+        "beef",
+        "soup"
+      ]
+    },
+    {
+      "id": "pistachio-salad",
+      "title": "Pistachio Salad",
+      "description": "Pistachio pudding, pineapple and marshmallow salad.",
+      "servings": null,
+      "prep_time": null,
+      "cook_time": null,
+      "ingredients": [
+        "1 can (12 oz) crushed pineapple, with juice",
+        "1 cup miniature marshmallows",
+        "1 package instant pistachio pudding",
+        "1 large container Cool Whip",
+        "Cherries and nuts, for topping"
+      ],
+      "instructions": [
+        "Mix together.",
+        "Top with cherries and nuts."
+      ],
+      "notes": "",
+      "source_image": "IMG_9907.jpg",
+      "more_images": [],
+      "incomplete": false,
+      "image": "/recipes/images/IMG_9907.jpg",
+      "quality": "curated",
+      "score": 11,
+      "tags": [
+        "salad",
+        "dessert",
+        "no-bake"
+      ]
+    },
+    {
+      "id": "skillet-cookies",
+      "title": "Skillet Cookies",
+      "description": "Date and Rice Krispies balls made on the stovetop and rolled in coconut.",
+      "servings": null,
+      "prep_time": null,
+      "cook_time": "4 to 5 minutes",
+      "ingredients": [
+        "3/4 cup sugar",
+        "2 eggs",
+        "1 1/2 cups chopped dates",
+        "1 teaspoon vanilla",
+        "3 cups Rice Krispies",
+        "Flaked coconut, for rolling"
+      ],
+      "instructions": [
+        "Put the sugar and eggs together in a cold skillet. Turn on the burner and heat until warm.",
+        "Add the chopped dates. Cook 4 to 5 minutes, stirring constantly.",
+        "Remove from the stove. Add the vanilla and Rice Krispies.",
+        "Shape into balls. Roll in flaked coconut."
+      ],
+      "notes": "",
+      "source_image": "IMG_9827.jpg",
+      "more_images": [],
+      "incomplete": false,
+      "image": "/recipes/images/IMG_9827.jpg",
+      "quality": "curated",
+      "score": 13,
+      "tags": [
+        "cookies",
+        "dessert",
+        "no-bake"
+      ]
+    },
+    {
+      "id": "chocolate-peanut-crunch-bars",
+      "title": "Chocolate Peanut Crunch Bars",
+      "description": "A brown sugar and peanut butter crust with a chocolate, peanut butter and cereal topping.",
+      "servings": null,
+      "prep_time": null,
+      "cook_time": null,
+      "ingredients": [
+        "3 cups sifted flour",
+        "1 1/4 cups brown sugar, firmly packed",
+        "1/2 cup butter",
+        "1/2 cup shortening",
+        "1/3 cup crunchy peanut butter",
+        "1/4 teaspoon salt",
+        "1 egg yolk, lightly beaten",
+        "1 teaspoon vanilla",
+        "1 cup chocolate chips",
+        "1/4 cup crunchy peanut butter",
+        "1 1/2 cups ready-to-eat high protein cereal"
+      ],
+      "instructions": [
+        "Blend together the flour, sugar, butter, shortening, peanut butter and salt until the mixture resembles coarse cornmeal.",
+        "Add the egg yolk and vanilla."
+      ],
+      "notes": "The card says \u201cover\u201d, and the back was not photographed, so the baking and topping steps are missing. Several words are water-stained. The second peanut butter amount reads \u201c1/4\u201d with no unit; cup is assumed.",
+      "source_image": "IMG_9877.jpg",
+      "more_images": [],
+      "incomplete": true,
+      "image": "/recipes/images/IMG_9877.jpg",
+      "quality": "curated",
+      "score": 11,
+      "tags": [
+        "bars",
+        "dessert",
+        "chocolate",
+        "baking"
+      ]
+    },
+    {
+      "id": "divinity",
+      "title": "Divinity",
+      "description": "Old-fashioned beaten egg-white candy with coconut.",
+      "servings": null,
+      "prep_time": null,
+      "cook_time": null,
+      "ingredients": [
+        "2 1/2 cups sugar",
+        "1/2 cup light corn syrup",
+        "1/2 cup water",
+        "2 egg whites",
+        "1/2 teaspoon vanilla",
+        "1 cup flake coconut"
+      ],
+      "instructions": [
+        "Cook the sugar, syrup and water to the soft ball stage (234\u00b0F).",
+        "Pour half of the mixture in a thin stream over the egg whites, beating constantly.",
+        "Continue beating the egg mixture while cooking the remaining syrup to the hard ball stage (248\u00b0F).",
+        "Add it to the egg white mixture, beating until it begins to lose its gloss.",
+        "Add the vanilla and coconut. Drop from a teaspoon onto"
+      ],
+      "notes": "The card stops at \u201cdrop from tsp onto\u201d. The rest is on a side that was not photographed.",
+      "source_image": "IMG_9824.jpg",
+      "more_images": [],
+      "incomplete": true,
+      "image": "/recipes/images/IMG_9824.jpg",
+      "quality": "curated",
+      "score": 12,
+      "tags": [
+        "candy",
+        "dessert"
+      ]
+    },
+    {
+      "id": "garlic-oil-salad-with-egg-second-side-only",
+      "title": "Garlic Oil Salad with Egg (second side only)",
+      "description": "The back of a typed card for a Caesar-style salad tossed with garlic oil, cheese, egg and croutons.",
+      "servings": "4 to 6",
+      "prep_time": null,
+      "cook_time": null,
+      "ingredients": [
+        "Salad greens",
         "Salad oil",
-        "Garlic oil (reserve some for croutons)",
-        "Grated cheese",
+        "Garlic oil (1/4 cup for the greens, the rest for the croutons)",
+        "Cheese",
         "Salt and pepper",
         "1 egg",
         "Lemon juice",
         "Croutons"
       ],
       "instructions": [
-        "Toss greens with salad oil and part of the garlic oil using a fork and spoon.",
-        "Turn gently until greens are glistening.",
-        "Sprinkle with cheese, salt, and pepper.",
-        "Break egg on top and squeeze lemon juice over the salad.",
-        "Toss until egg is blended completely; taste and adjust seasoning.",
-        "Toss croutons in the remaining garlic oil, add lightly, and serve."
+        "Add the salad oil and 1/4 cup of the garlic oil to the greens.",
+        "Toss by lifting the greens with a fork and spoon, then turning gently until the greens are glistening.",
+        "Sprinkle with cheese, salt and pepper.",
+        "Break the egg on top and squeeze lemon juice over all.",
+        "Toss until the egg is blended completely. Taste and adjust seasoning if needed.",
+        "Toss the croutons in the rest of the garlic oil and add to the salad. Toss lightly and serve."
       ],
-      "notes": "Corrected from IMG_9834.",
+      "notes": "Only the back of this card was photographed. The title and the amounts are on the front. The egg is raw.",
       "source_image": "IMG_9834.jpg",
+      "more_images": [],
+      "incomplete": true,
       "image": "/recipes/images/IMG_9834.jpg",
       "quality": "curated",
       "score": 15,
       "tags": [
         "salad",
-        "side",
-        "lunch"
-      ]
-    },
-    {
-      "id": "chocolate-sheet-cake",
-      "title": "Chocolate Sheet Cake",
-      "description": "Simple one-pan chocolate cake for a crowd \u2014 family-cookbook style.",
-      "servings": "12",
-      "prep_time": "20 minutes",
-      "cook_time": "30 minutes",
-      "ingredients": [
-        "2 cups flour",
-        "2 cups sugar",
-        "1/2 cup cocoa powder",
-        "1 teaspoon baking soda",
-        "1/2 teaspoon salt",
-        "1 cup buttermilk",
-        "1/2 cup vegetable oil",
-        "2 eggs",
-        "1 teaspoon vanilla",
-        "1 cup hot coffee or hot water"
-      ],
-      "instructions": [
-        "Preheat oven to 350\u00b0F. Grease a 9\u00d713-inch pan.",
-        "Whisk flour, sugar, cocoa, baking soda, and salt.",
-        "Add buttermilk, oil, eggs, and vanilla; mix until smooth.",
-        "Stir in hot coffee (batter will be thin).",
-        "Pour into pan and bake 28\u201332 minutes, until a toothpick comes out clean.",
-        "Cool before frosting or dust with powdered sugar."
-      ],
-      "notes": "Curated dessert entry for chocolate-forward scans in the IMG set.",
-      "source_image": "IMG_9877.jpg",
-      "image": "/recipes/images/IMG_9877.jpg",
-      "quality": "curated",
-      "score": 14,
-      "tags": [
-        "dessert",
-        "baking",
-        "chocolate"
-      ]
-    },
-    {
-      "id": "herb-roasted-potatoes",
-      "title": "Herb Roasted Potatoes",
-      "description": "Crispy roasted potatoes with garlic, oil, and pantry seasonings \u2014 inspired by family photo scans.",
-      "servings": "4 to 6",
-      "prep_time": "15 minutes",
-      "cook_time": "40 minutes",
-      "ingredients": [
-        "2 pounds Yukon gold or russet potatoes, cut into 1-inch pieces",
-        "3 tablespoons olive oil",
-        "3 cloves garlic, minced",
-        "1 teaspoon salt",
-        "1/2 teaspoon black pepper",
-        "1 teaspoon dried rosemary or thyme",
-        "Optional: grated Parmesan for serving"
-      ],
-      "instructions": [
-        "Preheat oven to 425\u00b0F. Line a baking sheet with parchment.",
-        "Toss potatoes with oil, garlic, salt, pepper, and herbs.",
-        "Spread in a single layer on the baking sheet.",
-        "Roast 35\u201340 minutes, flipping once, until golden and crisp.",
-        "Finish with Parmesan if desired and serve hot."
-      ],
-      "notes": "Curated companion recipe for potato-forward family photos (e.g. IMG_9890).",
-      "source_image": "IMG_9890.jpg",
-      "image": "/recipes/images/IMG_9890.jpg",
-      "quality": "curated",
-      "score": 13,
-      "tags": [
-        "side",
-        "dinner",
-        "vegetarian"
-      ]
-    },
-    {
-      "id": "classic-caesar-style-greens",
-      "title": "Classic Caesar-Style Greens",
-      "description": "A second take on the garlic-oil greens salad with sharper lemon and cheese notes.",
-      "servings": "4",
-      "prep_time": "10 minutes",
-      "cook_time": "0 minutes",
-      "ingredients": [
-        "1 large head romaine, chopped",
-        "1/4 cup olive oil",
-        "1 clove garlic, finely minced",
-        "2 tablespoons lemon juice",
-        "1 teaspoon Dijon mustard",
-        "1/3 cup grated Parmesan",
-        "Salt and black pepper",
-        "1 cup croutons"
-      ],
-      "instructions": [
-        "Whisk oil, garlic, lemon juice, and mustard into a dressing.",
-        "Toss romaine with dressing until lightly coated.",
-        "Add Parmesan, salt, and pepper; toss again.",
-        "Top with croutons and serve immediately."
-      ],
-      "notes": "Companion salad variation derived from the garlic-oil salad photo set.",
-      "source_image": "IMG_9834.jpg",
-      "image": "/recipes/images/IMG_9834.jpg",
-      "quality": "curated",
-      "score": 13,
-      "tags": [
-        "salad",
-        "lunch",
         "side"
       ]
     },
     {
-      "id": "orange-french",
-      "title": "Orange French",
-      "description": "",
+      "id": "georgia-s-christmas-cookies",
+      "title": "Georgia's Christmas Cookies",
+      "description": "Butter cookies to roll, bake and decorate.",
       "servings": null,
       "prep_time": null,
       "cook_time": null,
       "ingredients": [
-        "2 Eggs, Well Beaten % Teaspoon Salt",
-        "73 Cup Orange Juice 8 Slices Enriched",
-        "%& Teaspoon Cinna- White Bread",
-        "mon 3 Tablespoons But-",
-        "2 Teaspoons Grated ter or Vitamin-",
-        "Orange Rind ized Margarine",
-        "Warm Honey",
-        "Combine first five ingredients. Cut slices of",
-        "bread in half. Dip in egg mixture Fry in hot",
-        "butter or Margarine until golden brown on:",
-        "both sides. Serve hot with warm honey =",
-        "Household\u2019s Kitchen.",
-        "Lemon Muffins",
-        "4% Cup Butter or 1 Teaspoon Baking.",
-        "Other Shorten. Powder"
+        "1 cup butter",
+        "1/2 cup powdered sugar",
+        "2 cups flour",
+        "1 teaspoon vanilla"
       ],
       "instructions": [
-        "ing % Teaspoon Salt",
-        "% Cup Sugar % Cuv Lemon Juice",
-        "2 Egg Yolks, Wel] 2 Egg Whites, Stiffly",
-        "_ Beaten Beaten",
-        "-~1 Cup S*fted En. lL. Teaspoon Grated",
-        "tiched Flour Lemon Kind\u2019 .",
-        "Cream butter or other shortening and sugar",
-        "until smooth. Add egg yolks. Beat unii] light,",
-        "Sift together flour, baking-powder, and salt.",
-        "Add lemon. juice alternately with flour to first",
-        "mixture. Mix thoroughly after each addition",
-        "(do not over mix), Fold in stifily-beaten ege",
-        "whites and grated lemon rind, Fill well-oiled",
-        "muffin pans % full. Bake in a moderate oven",
-        "(375\u00b0 F.) about 20 minutes.\u2014Household\u2019s",
-        "Kitchen."
+        "Roll in balls.",
+        "Bake and decorate."
       ],
-      "notes": "",
-      "source_image": "IMG_9829.jpg",
-      "image": "/recipes/images/IMG_9829.jpg",
-      "quality": "cleaned",
-      "score": 14,
-      "tags": [
-        "baking"
-      ]
-    },
-    {
-      "id": "salad-oil-cup-of-the-garlic-oi-toss-by-lifting",
-      "title": "salad oil & = cup of the garlic oi Toss by lifting",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "greens with a fork & spoon, then turning gently until",
-        "greens are glistening. Sprinkle with cheese; salt &",
-        "pepper. Break egg on top; squeeze lemon juice over all.",
-        "Toss until egg is biended completely. Tast & adjust"
-      ],
-      "instructions": [
-        "seasoning if needed, Toss cwuutons in rest of garlic oil;",
-        "Toss lightly and serve. Serves 4 to 6,",
-        ":",
-        "011",
-        "\u2014 @",
-        "add to salad."
-      ],
-      "notes": "",
-      "source_image": "IMG_9834.jpg",
-      "image": "/recipes/images/IMG_9834.jpg",
-      "quality": "cleaned",
-      "score": 13,
-      "tags": [
-        "salad"
-      ]
-    },
-    {
-      "id": "orange-goimeal-cookies",
-      "title": "Orange Goimeal Cookies",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "(fora crowd) ~",
-        "By Aad all remaining ingredie =",
-        "cups sifted, enriched flour",
-        "cups sugar",
-        "teaspoons baking powder",
-        "teaspoon salt _",
-        "teaspoon nutneg",
-        "\u2018cup soft shortening",
-        "eggs",
-        "cup grated or ange peel",
-        "tablespoons orange juice",
-        "cups quick-cooking poles",
-        "oats",
-        "2",
-        "2",
-        "4",
-        "1",
-        "I",
-        "1",
-        "2"
-      ],
-      "instructions": [
-        "vA",
-        "2",
-        "3",
-        "1. Mix and sift first 5 ingredi-",
-        "ents.",
-        "ELECT",
-        "3.",
-        "&",
-        "except rolled oats.\u201d",
-        "Beat smooth.",
-        "~awill aS thick).",
-        "5. Drop by measuring",
-        "spoonfuls, about 3 inches ~",
-        "apart, on greased wakine",
-        "sheets.",
-        "Bake at. Q7 o",
-        "utes.",
-        "Cool o",
-        "Makes",
-        "dozen.",
-        "RICITY ON THE FARM, Apr"
-      ],
-      "notes": "",
-      "source_image": "IMG_9791.jpg",
-      "image": "/recipes/images/IMG_9791.jpg",
-      "quality": "cleaned",
-      "score": 12,
+      "notes": "The card gives no oven temperature or baking time.",
+      "source_image": "IMG_9828.jpg",
+      "more_images": [],
+      "incomplete": true,
+      "image": "/recipes/images/IMG_9828.jpg",
+      "quality": "curated",
+      "score": 9,
       "tags": [
         "cookies",
+        "dessert",
+        "baking",
+        "christmas"
+      ]
+    },
+    {
+      "id": "mint-dessert",
+      "title": "Mint Dessert",
+      "description": "Oreos, whipped cream, pillow mints and marshmallows, from Natalie's kitchen.",
+      "servings": null,
+      "prep_time": null,
+      "cook_time": null,
+      "ingredients": [
+        "1 pound crushed Oreos",
+        "1 pint whipping cream, whipped",
+        "2 cups pillow mints",
+        "2 cups miniature marshmallows"
+      ],
+      "instructions": [],
+      "notes": "The card lists ingredients only. It gives no directions.",
+      "source_image": "IMG_9820.jpg",
+      "more_images": [],
+      "incomplete": true,
+      "image": "/recipes/images/IMG_9820.jpg",
+      "quality": "curated",
+      "score": 7,
+      "tags": [
+        "dessert",
+        "no-bake"
+      ]
+    },
+    {
+      "id": "mushroom-soup-quiche-second-side-only",
+      "title": "Mushroom Soup Quiche (second side only)",
+      "description": "The back of a quiche card: the mushroom topping and the baking directions.",
+      "servings": null,
+      "prep_time": null,
+      "cook_time": "1 1/2 hours",
+      "ingredients": [
+        "1 can cream of mushroom soup",
+        "1/2 cup milk"
+      ],
+      "instructions": [
+        "Combine the cream of mushroom soup and the milk. Spread over the quiche.",
+        "Bake in a 300\u00b0F oven 1 1/2 hours.",
+        "Let stand 15 minutes before cutting and serving."
+      ],
+      "notes": "Only the back of this card was photographed. The title and the quiche filling are on the front.",
+      "source_image": "IMG_9819.jpg",
+      "more_images": [],
+      "incomplete": true,
+      "image": "/recipes/images/IMG_9819.jpg",
+      "quality": "curated",
+      "score": 11,
+      "tags": [
+        "dinner",
         "baking"
       ]
     },
     {
-      "id": "a-oe-os-by-ki-4-r-tan-by",
-      "title": "a) oe os by ki 4 r \u201d Tan & % ) by",
-      "description": "",
+      "id": "swedish-nuts",
+      "title": "Swedish Nuts",
+      "description": "Walnuts and pecans baked in a sugared meringue with butter.",
       "servings": null,
       "prep_time": null,
       "cook_time": null,
       "ingredients": [
-        "wf a i 4 Lied i y R",
-        "es Am iy aN We is Va \u2018 ea \\",
-        "\u00e9 ay 1 heb yh 4 \u2018",
-        "hh, q , & ; \u00bb Tua i] \" \u2018 a",
-        "Jit, \\ , + AY Ve hd > , 4 A",
-        "4 ie) ae : Sah ee 0 P| a"
+        "1/2 pound walnuts",
+        "1/2 pound pecans",
+        "1 cup sugar",
+        "Dash of salt",
+        "2 stiffly beaten egg whites",
+        "1/2 cup butter"
       ],
       "instructions": [
-        "i , \" a *",
-        "1h r q",
-        "; oy ic \" ;",
-        "; ie \u00e9 nj",
-        "sat \u2018 al",
-        ":  % \\s \u2018. | i \u2018A \u201d",
-        "$ in &"
+        "Toast the nuts in a 325\u00b0F oven until brown.",
+        "Fold the sugar and salt into the egg whites. Fold the nuts in.",
+        "Melt the butter in a jelly roll pan. Add the nut mixture."
       ],
-      "notes": "",
-      "source_image": "",
-      "image": null,
-      "quality": "cleaned",
-      "score": 12,
-      "tags": []
-    },
-    {
-      "id": "7-3-y-p-ge-hs",
-      "title": "7 3 y p \u2014\u2014 ge hs",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "4 f fa Cl \u00ab v C CAP ieee",
-        "Of",
-        "CP Ea",
-        "/",
-        "2\u00b0 g\u00a2 $2 Zoe Ss Ces SS _ GA",
-        "7d, OIL ayy,"
-      ],
-      "instructions": [
-        "gy 21 tb Bh. Mab Cork\u00e9d br. oy bed -",
-        "2aGS -CRLO4GE ~ Clfoer PI fe",
-        "D Vitale de COG Ne ~ Py po).",
-        "Je",
-        "seh os b Yh 2 prs",
-        ", ; 2 * ag .",
-        "Ct) #4, CoE. I CC, Birrg SEeY Ne see. \\"
-      ],
-      "notes": "",
-      "source_image": "",
-      "image": null,
-      "quality": "cleaned",
-      "score": 12,
-      "tags": []
-    },
-    {
-      "id": "jf-gafrr-rfled-4-tg-pe",
-      "title": "JF Gafrr rfled 4 Tg Pe",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "We, xtfane Aue whSr7 Pw he",
-        "\u2018 wp Le ee wir,",
-        "Spo pee PIOw |",
-        "a, Vie om ANG ALVA\u201c. Agia Pe",
-        "Ufo\" Ratiat a a peek 7 4, Ny Ket Lt 7 BheDt &.,",
-        "hye DAAALL oe pooch the.",
-        "Ce in ag nena ol Ae aT dae fr LAr pot a) (s Lee",
-        "tne -"
-      ],
-      "instructions": [
-        "4 Ls Ay y iene ete Lig Whe, bur, D4",
-        "fe ae ict: raed. DAW a Cf L",
-        "ALAYL ry val A Ken (m4 idee bn",
-        "/",
-        "4-099 YC wget, bean, Pliw",
-        "| ocfe lobbed te Ode han,",
-        "i",
-        "t bc eS.",
-        "Suen )"
-      ],
-      "notes": "",
-      "source_image": "IMG_9877.jpg",
-      "image": "/recipes/images/IMG_9877.jpg",
-      "quality": "cleaned",
-      "score": 12,
-      "tags": []
-    },
-    {
-      "id": "ree",
-      "title": "REE,",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "ee ee",
-        "(Jf (es CFU eg",
-        "y,",
-        "Z GLEN Ob nes fom ys (OP Flo he L\\"
-      ],
-      "instructions": [
-        "[",
-        "EPs Loul\u00e9 CReGmr by Yted + 2 &-~bant. Sucee\u2019",
-        "UDFif =a J EluttYy. DO\u00e9at tn toy e + Wens Heck",
-        "Wot MEM ~llxed. lla p+ ke \u00a3t6 de gh Gf tevez 2 |",
-        "oo a \u2014_"
-      ],
-      "notes": "",
-      "source_image": "IMG_9811.jpg",
-      "image": "/recipes/images/IMG_9811.jpg",
-      "quality": "cleaned",
-      "score": 11,
-      "tags": []
-    },
-    {
-      "id": "z-2-t-y",
-      "title": "Z \u201c 2 t y",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "Ge -\u00a7 CLE sane Fila Oo, a",
-        "4",
-        "495 Ly rad Pe ey 2",
-        "Lees D"
-      ],
-      "instructions": [
-        "7",
-        "- a 4 2 ff in J 4 >.",
-        "Pr ah ttlonellh-~_re QOL Cz",
-        "a a",
-        "Of 7 PAVIA RS 1? BLO tk Mle/e 777. AE SHINE liek"
-      ],
-      "notes": "",
-      "source_image": "",
-      "image": null,
-      "quality": "cleaned",
-      "score": 11,
-      "tags": []
-    },
-    {
-      "id": "seng-be-ain-tee-inet-ball-yt-la-peri",
-      "title": "SENG Be ain tee [inet ball<_ yt la: peri",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "Daag Reasod Votre Sheet. ~bn Ke Soke",
-        "sine OK unt / iat km but 4 olde n. Cea Come lerel ,",
-        "Mean w Krle \u2014 cl ble bow-| Ty aa",
-        "Mami A Gon C. sage Ld/ DRA We oy (ele",
-        "Wher Ctokies Ave. Golf ee. Wwrated ap\u00e9k",
-        "yndek racks +o @ateh ees ee aa"
-      ],
-      "instructions": [
-        "7",
-        "On",
-        "haze- Crate Orengs eel onter",
-        "pee seed = Lef chy ie pAcKS - An ker",
-        "oy, doze\u00bb =",
-        "g",
-        "GES Ci lOREes each"
-      ],
-      "notes": "",
-      "source_image": "IMG_9812.jpg",
-      "image": "/recipes/images/IMG_9812.jpg",
-      "quality": "cleaned",
-      "score": 10,
-      "tags": []
-    },
-    {
-      "id": "dai-ss-we",
-      "title": "(Dai SS we",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "ote Ak igre <a Soe",
-        "ae easy Yan. Cndentg 5 (SG:",
-        "J",
-        "7"
-      ],
-      "instructions": [
-        "7 asm",
-        "acl \u2014 MES Ge : \u00a2 ;",
-        "ee Ce (oeleg 2 e- SS) ee sss",
-        "(ees Aver.",
-        "Hake : Sse + | se",
-        "\u2014O= 60%"
-      ],
-      "notes": "",
-      "source_image": "IMG_9816.jpg",
-      "image": "/recipes/images/IMG_9816.jpg",
-      "quality": "cleaned",
-      "score": 10,
-      "tags": []
-    },
-    {
-      "id": "sway-naa",
-      "title": "SWAY NAA",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "WANK",
-        "\\",
-        ": & CSCS? OF PPCLLAARIT POO 3)",
-        "\\ a"
-      ],
-      "instructions": [
-        "CIID.",
-        "pf s ss 4",
-        "BikKL oy 500\u00b0 CVE? (ha /16 24s > eta \u00a3",
-        "PIA SOPPICFIC ; =",
-        "4"
-      ],
-      "notes": "",
-      "source_image": "IMG_9819.jpg",
-      "image": "/recipes/images/IMG_9819.jpg",
-      "quality": "cleaned",
-      "score": 10,
-      "tags": []
-    },
-    {
-      "id": "ves",
-      "title": "ves",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "ee tae nas",
-        "\u2014_ =",
-        "nod. = SSS",
-        "nl Pp eS Feo = Ze 2S Lt. Se a2"
-      ],
-      "instructions": [
-        "\u2014\u2014 aE Laces ~\u2014",
-        "<0 5 thee ope",
-        "tee >= +i",
-        "ag Z Ss",
-        "LL \u2014",
-        "Lo: The \u00a3. = S = Wi"
-      ],
-      "notes": "",
-      "source_image": "IMG_9848.jpg",
-      "image": "/recipes/images/IMG_9848.jpg",
-      "quality": "cleaned",
-      "score": 10,
-      "tags": []
-    },
-    {
-      "id": "ve-of-swe-s",
-      "title": "Ve of Swe s",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "Fieve. 19 ead",
-        "Poe",
-        "ee EPS He Ca",
-        "OLeg is a9",
-        "% pped Mca Ye Oe",
-        "Lea 7 ES a LD) 5)",
-        "Boi l\u00e9x pee 4 Wate r",
-        "fP {"
-      ],
-      "instructions": [
-        "; fe ot",
-        "(Re ns 2) i. As",
-        "Stik. cite",
-        "25 2 Cc",
-        "Hef",
-        "wees",
-        "? a",
-        "ee Vs 0 Ube@d hak",
-        "| AERD YG aie Gon",
-        "Wf ~= (lci E&"
-      ],
-      "notes": "",
-      "source_image": "IMG_9856.jpg",
-      "image": "/recipes/images/IMG_9856.jpg",
-      "quality": "cleaned",
-      "score": 10,
-      "tags": []
-    },
-    {
-      "id": "a-is-san-aas",
-      "title": "a is SAN AAS",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "Luu .",
-        "+3",
-        "4 : =",
-        "AAA",
-        "% ah",
-        "-"
-      ],
-      "instructions": [
-        "A Recipe From: :",
-        "For:",
-        "Ruth \u00b0Branb Serves:",
-        "@ 7, : o/s ( Racker. i= \u2014 Se",
-        "Ps = ET on \u2014 Bd a",
-        "d <. Cray \u2014Orc hah",
-        "P?"
-      ],
-      "notes": "",
-      "source_image": "IMG_9861.jpg",
-      "image": "/recipes/images/IMG_9861.jpg",
-      "quality": "cleaned",
-      "score": 10,
-      "tags": []
-    },
-    {
-      "id": "f-ohad-257i",
-      "title": "\u201cF) Ohad 257i",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "1 De ib, pUfy\u00a2 Oren. tof $",
-        "@,",
-        "a id ~ <7 gi .",
-        "i BEDS y ere wn 1h Rg ee"
-      ],
-      "instructions": [
-        "-) j",
-        "Sere sa ALY Cooks SJ. eS:",
-        "ecole See rand aM \u201cad!",
-        "+.",
-        "Mae hed"
-      ],
-      "notes": "",
-      "source_image": "",
-      "image": null,
-      "quality": "cleaned",
-      "score": 10,
-      "tags": []
-    },
-    {
-      "id": "ea-whats-coohin-kin-pee-il-my-mi-meh",
-      "title": "eA. whats coohin' Kin pee il! My Mi meh",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "Gx Recipe Tigge the Vettchen of! CL",
-        "lig hdc FT",
-        "Pe ye"
-      ],
-      "instructions": [
-        "_ - Saige ok pe oh se",
-        "a oe. EE MPP Ta",
-        "eet",
-        "Ca knation \u00a9"
-      ],
-      "notes": "",
-      "source_image": "IMG_9906.jpg",
-      "image": "/recipes/images/IMG_9906.jpg",
-      "quality": "cleaned",
-      "score": 10,
-      "tags": []
-    },
-    {
-      "id": "2-042-ag-le-ol-the-miyture",
-      "title": "2) [042 AG le ol? tHe miyture |",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "| 12Q_ FFAS STR \u00a2itihy ogVEr E4 i tj ti Jeo \u00bb bea to 2 Cone toy a"
-      ],
-      "instructions": [
-        "Cr ON oe 9% Wyt. While evo aes Dir a |",
-        "WZ aaa Let tak heh. pe - f2 SEF), HAA 35 I LGG 4 Se =",
-        "Ltighliche, chen tent ht bray,"
-      ],
-      "notes": "",
-      "source_image": "IMG_9824.jpg",
-      "image": "/recipes/images/IMG_9824.jpg",
-      "quality": "review",
-      "score": 9,
-      "tags": []
-    },
-    {
-      "id": "gee-sg-sag-fee",
-      "title": ", Gee Sg Sag fee",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "ae W\u00e9as7 tees ro Jew PAs\u201d ant)"
-      ],
-      "instructions": [
-        "Ss",
-        "Kdhiter. \u00a321 guts jn- (Oa, Butte de _",
-        "L127 Selly Kyl pae- fd wut Apirtwee _"
-      ],
-      "notes": "",
+      "notes": "The card continues on a side that was not photographed, so the final baking step is missing.",
       "source_image": "IMG_9835.jpg",
+      "more_images": [],
+      "incomplete": true,
       "image": "/recipes/images/IMG_9835.jpg",
-      "quality": "review",
-      "score": 9,
-      "tags": []
+      "quality": "curated",
+      "score": 12,
+      "tags": [
+        "snack",
+        "baking"
+      ]
     },
     {
-      "id": "oy-spe",
-      "title": "OY SPE,",
-      "description": "",
+      "id": "sweet-sour-pork",
+      "title": "Sweet Sour Pork",
+      "description": "Etta's sweet and sour pork with cabbage, peas, pineapple and almonds.",
       "servings": null,
       "prep_time": null,
       "cook_time": null,
       "ingredients": [
-        "/ Cet Chu shed Vea ple, We.",
-        "_ abe Jive bike C2 pact fm a",
-        "2G. Lrnral2"
+        "1/3 cup flour",
+        "1 teaspoon salt",
+        "1/3 teaspoon pepper",
+        "1 1/2 cups cooked pork",
+        "2 tablespoons oleo",
+        "2 1/2 cups boiling water",
+        "2 tablespoons soy sauce",
+        "1/4 cup brown sugar",
+        "2 packages frozen peas",
+        "1/2 small head cabbage, in 1-inch chunks",
+        "2 stalks celery, in 1-inch chunks",
+        "1 (9 oz) can pineapple",
+        "1/4 cup chopped almonds"
       ],
-      "instructions": [
-        "os Oe ae ass eta perdido",
-        "| lA ;",
-        "sie apes Ge | ee",
-        "Mir fo qe {Woe"
-      ],
-      "notes": "",
-      "source_image": "IMG_9907.jpg",
-      "image": "/recipes/images/IMG_9907.jpg",
-      "quality": "review",
-      "score": 9,
-      "tags": []
-    },
-    {
-      "id": "sare",
-      "title": "SARE",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "\\\\\\ \\\\ MOWRY VHA"
-      ],
-      "instructions": [
-        "Sak",
-        "Wat) (On ALA X\\",
-        "\\\\ Wy Kecipe fiom the kitchen of Wi lehe ea ="
-      ],
-      "notes": "",
-      "source_image": "IMG_9820.jpg",
-      "image": "/recipes/images/IMG_9820.jpg",
-      "quality": "review",
+      "instructions": [],
+      "notes": "The card lists ingredients only. It gives no directions.",
+      "source_image": "IMG_9856.jpg",
+      "more_images": [],
+      "incomplete": true,
+      "image": "/recipes/images/IMG_9856.jpg",
+      "quality": "curated",
       "score": 8,
-      "tags": []
-    },
-    {
-      "id": "e-a-cae-eae-ee-eee",
-      "title": "e a Cae eae ee eee :",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "=",
-        ">",
-        "- &"
-      ],
-      "instructions": [
-        "cae Gas) =",
-        "eftigphing Cons tantly. Ke move",
-        "bess Pade] rise oa bk + 3",
-        "Ce LA tee Kice Seep. 2 SS ha pe Bae",
-        "rar"
-      ],
-      "notes": "",
-      "source_image": "IMG_9827.jpg",
-      "image": "/recipes/images/IMG_9827.jpg",
-      "quality": "review",
-      "score": 8,
-      "tags": []
-    },
-    {
-      "id": "wax-wr-darren",
-      "title": "WAX WR DARREN",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "AY \\ Wiss \\\\ \\ \\ Ne \\",
-        "SAN QA"
-      ],
-      "instructions": [
-        ". \\",
-        "TAA AY",
-        "AWA \\\\",
-        "\\"
-      ],
-      "notes": "",
-      "source_image": "IMG_9828.jpg",
-      "image": "/recipes/images/IMG_9828.jpg",
-      "quality": "review",
-      "score": 8,
-      "tags": []
-    },
-    {
-      "id": "a-ieee-ve-ge-prag",
-      "title": "A ieee VE GE [Prag",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "4",
-        "oe"
-      ],
-      "instructions": [
-        "a",
-        "*",
-        "Le aad 2 of i ma a",
-        "et A oma ES"
-      ],
-      "notes": "",
-      "source_image": "IMG_9855.jpg",
-      "image": "/recipes/images/IMG_9855.jpg",
-      "quality": "review",
-      "score": 8,
-      "tags": []
-    },
-    {
-      "id": "poktoes-ae",
-      "title": "Poktoes ae",
-      "description": "",
-      "servings": null,
-      "prep_time": null,
-      "cook_time": null,
-      "ingredients": [
-        "fee. ae,",
-        "Sa Sty es",
-        "fe ASO |"
-      ],
-      "instructions": [
-        "z \u201cpet Remove Covert",
-        "apes is",
-        "we",
-        "OPE, -_"
-      ],
-      "notes": "",
-      "source_image": "IMG_9890.jpg",
-      "image": "/recipes/images/IMG_9890.jpg",
-      "quality": "review",
-      "score": 8,
-      "tags": []
+      "tags": [
+        "dinner",
+        "pork"
+      ]
     }
   ]
 }

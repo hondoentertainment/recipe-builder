@@ -564,3 +564,10 @@ h1 {
   .tray-thumbs { order: 3; width: 100%; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); padding: 12px; }
 }
+
+.empty-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.empty-actions.hidden { display: none; }
+
+@media (max-width: 900px) {
+  .no-photos .sidebar-nav, .no-photos .sidebar-section { display: none; }
+}
