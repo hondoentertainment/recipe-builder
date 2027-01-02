@@ -13,6 +13,8 @@ Turn photos of family recipe cards into a cookbook you can search, scale, shop f
 ## Features
 
 - 19 recipes transcribed from 20 card photos. Eight cards were only partly photographed. They are marked "Card incomplete" and say what is missing, and nothing was filled in by guesswork.
+- **Plan a meal:** pick several dishes and a serving time, and get one list that says when to start each step. It plans for one cook and one oven, and says which dish will be done early. Lengths the card doesn't give are marked "guess" and can be changed. Timers ring while the page is open.
+- **Family memories:** each recipe keeps who made it, when, and what they would change. "Send to family" makes a link that carries the recipe and its memories. A relative adds theirs and sends one back, and both sets are kept. Memories print in the cookbook.
 - Scale to half, double or triple. Only the first amount on an ingredient line changes, so check lines that list two amounts.
 - Cook mode: tick off ingredients and steps while the screen stays awake
 - Shopping list across recipes, with copy

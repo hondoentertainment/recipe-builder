@@ -1,5 +1,6 @@
 (function () {
-  const { escapeHtml, scaleIngredient, mergeRecipes, uniqueId, shoppingListText, parseImport } = window.RecipeLib;
+  const { escapeHtml, scaleIngredient, mergeRecipes, uniqueId, shoppingListText, parseImport, mergeMemories, encodeShare, decodeShare } =
+    window.RecipeLib;
 
   const STORAGE_KEYS = {
     favorites: "recipeFavorites",
@@ -7,6 +8,8 @@
     saved: "savedRecipes",
     session: "sessionRecipes",
     shopping: "recipeShoppingList",
+    memories: "recipeMemories",
+    name: "recipeMyName",
   };
   const SCALES = [0.5, 1, 2, 3];
 
@@ -20,6 +23,7 @@
     favorites: new Set(loadJson(STORAGE_KEYS.favorites, [])),
     edits: loadJson(STORAGE_KEYS.edits, {}),
     shopping: loadJson(STORAGE_KEYS.shopping, []),
+    memories: loadJson(STORAGE_KEYS.memories, {}),
     scale: 1,
     cooking: false,
     editingNew: false,
@@ -53,6 +57,10 @@
     btnDelete: document.getElementById("btn-delete"),
     shoppingView: document.getElementById("shopping-view"),
     shoppingLink: document.getElementById("shopping-link"),
+    mealView: document.getElementById("meal-view"),
+    mealLink: document.getElementById("meal-link"),
+    btnMeal: document.getElementById("btn-meal"),
+    memories: document.getElementById("memories"),
     cookbook: document.getElementById("cookbook"),
     toast: document.getElementById("toast"),
     editModal: document.getElementById("edit-modal"),
@@ -243,6 +251,7 @@
     els.gridView.classList.toggle("hidden", name !== "grid");
     els.detailView.classList.toggle("hidden", name !== "detail");
     els.shoppingView.classList.toggle("hidden", name !== "shopping");
+    els.mealView.classList.toggle("hidden", name !== "meal");
   }
 
   function renderDetail(recipe) {
@@ -299,6 +308,8 @@
     els.btnCook.textContent = state.cooking ? "Stop cooking" : "Cook";
     els.btnCook.setAttribute("aria-pressed", String(state.cooking));
     els.btnDelete.classList.toggle("hidden", !isMine(recipe));
+    els.btnMeal.textContent = window.MealView.has(recipe.id) ? "Remove from meal" : "Add to a meal";
+    renderMemories(recipe);
 
     els.pageTitle.textContent = recipe.title;
     els.pageSubtitle.textContent = recipe.incomplete
@@ -441,6 +452,7 @@
     }
     resetDelete();
     saveJson(STORAGE_KEYS.saved, loadJson(STORAGE_KEYS.saved, []).filter((r) => r.id !== recipe.id));
+    saveMemories(recipe.id, []);
     delete state.edits[recipe.id];
     saveJson(STORAGE_KEYS.edits, state.edits);
     state.favorites.delete(recipe.id);
@@ -465,6 +477,160 @@
   function saveShopping() {
     saveJson(STORAGE_KEYS.shopping, state.shopping);
     updateShoppingLink();
+  }
+
+  function updateMealLink() {
+    const n = window.MealView.count();
+    els.mealLink.textContent = n ? `Plan a meal (${n})` : "Plan a meal";
+  }
+
+  function showMeal() {
+    document.body.dataset.view = "shopping";
+    state.selectedId = null;
+    setCooking(false);
+    showView("meal");
+    els.pageTitle.textContent = "Plan a meal";
+    els.pageSubtitle.textContent = "Every dish ready at the same time";
+    document.title = "Plan a meal — Recipe Builder";
+    window.MealView.render();
+  }
+
+  const day = (iso) =>
+    new Date(`${iso}T12:00:00`).toLocaleDateString([], { year: "numeric", month: "long", day: "numeric" });
+
+  function memoryHtml(m) {
+    const who = [m.by, m.date && day(m.date)].filter(Boolean).map(escapeHtml).join(", ");
+    return `<p>${escapeHtml(m.note)}</p>${who ? `<p class="muted">${who}</p>` : ""}`;
+  }
+
+  function renderMemories(recipe) {
+    const list = state.memories[recipe.id] || [];
+    els.memories.innerHTML = `
+      <h3>Family memories</h3>
+      ${
+        list.length
+          ? `<ul class="memories">${list
+              .map(
+                (m) => `<li>${memoryHtml(m)}
+                  <button type="button" class="icon-btn no-print" data-forget="${escapeHtml(m.id)}" aria-label="Remove this memory">×</button></li>`
+              )
+              .join("")}</ul>`
+          : `<p class="muted no-print">Who made this, and when? What would they change? Write it down while someone still remembers.</p>`
+      }
+      <form class="memory-form no-print">
+        <label>Memory or cooking note<textarea name="note" rows="2" maxlength="1000" required></textarea></label>
+        <div class="edit-row">
+          <label>From<input name="by" maxlength="60" value="${escapeHtml(loadJson(STORAGE_KEYS.name, ""))}"></label>
+          <label>Date, if known<input name="date" type="date"></label>
+        </div>
+        <div class="detail-actions">
+          <button class="btn-primary" type="submit">Add memory</button>
+          <button class="btn-secondary" type="button" data-send>Send to family</button>
+        </div>
+        <p class="muted">“Send to family” makes a link with this recipe and its memories. Relatives can add theirs and send one back. Nothing is lost when you open it.</p>
+      </form>`;
+  }
+
+  function saveMemories(id, list) {
+    const next = { ...state.memories, [id]: list };
+    if (!list.length) delete next[id];
+    if (!saveJson(STORAGE_KEYS.memories, next)) return false;
+    state.memories = next;
+    return true;
+  }
+
+  els.memories.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const recipe = currentRecipe();
+    const form = new FormData(e.target);
+    const memory = { id: crypto.randomUUID?.() ?? String(Date.now()), note: form.get("note"), by: form.get("by"), date: form.get("date") };
+    const merged = mergeMemories([memory], state.memories[recipe.id]);
+    if (!saveMemories(recipe.id, merged)) return;
+    saveJson(STORAGE_KEYS.name, String(form.get("by")).trim());
+    renderMemories(recipe);
+  });
+
+  els.memories.addEventListener("click", (e) => {
+    const recipe = currentRecipe();
+    const forget = e.target.closest("[data-forget]")?.dataset.forget;
+    if (forget) {
+      if (!confirmTap(e.target, "Remove?")) return;
+      saveMemories(recipe.id, state.memories[recipe.id].filter((m) => m.id !== forget));
+      renderMemories(recipe);
+    } else if (e.target.closest("[data-send]")) sendToFamily(recipe);
+  });
+
+  /** True on the second tap. The first one asks. */
+  function confirmTap(button, question) {
+    if (button.dataset.asked) return true;
+    const label = button.textContent;
+    button.dataset.asked = "1";
+    button.textContent = question;
+    setTimeout(() => {
+      delete button.dataset.asked;
+      button.textContent = label;
+    }, 4000);
+    return false;
+  }
+
+  async function sendToFamily(recipe) {
+    const url = `${location.origin}${location.pathname}#/from/${encodeShare(recipe, state.memories[recipe.id])}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: recipe.title, text: `${recipe.title}: add what you remember and send it back.`, url });
+        return;
+      }
+    } catch (err) {
+      if (err.name === "AbortError") return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast("Link copied. It carries the recipe and its memories.");
+    } catch {
+      toast("This browser blocked copying.");
+    }
+  }
+
+  /** Open a link from family: keep the recipe if it's new, and add any memories not here yet. */
+  function receive(code) {
+    let shared;
+    try {
+      shared = decodeShare(code);
+    } catch {
+      toast("That link is damaged or was cut short. Ask for it again.");
+      location.replace("#/");
+      return;
+    }
+    const { recipe, memories } = shared;
+    const same = state.recipes.find((r) => r.id === recipe.id);
+    // Two people can each add a different "Apple pie", so a new title keeps both.
+    const clash = same && same.title !== recipe.title;
+    if (clash) recipe.id = uniqueId(recipe.title, state.recipes.map((r) => r.id));
+    const isNew = !same || clash;
+    if (isNew) {
+      if (!saveJson(STORAGE_KEYS.saved, [recipe, ...loadJson(STORAGE_KEYS.saved, [])])) return;
+      state.recipes.unshift(recipe);
+      renderTagChips();
+      updateStats();
+    }
+    const before = (state.memories[recipe.id] || []).length;
+    const merged = mergeMemories(state.memories[recipe.id], memories);
+    saveMemories(recipe.id, merged);
+    const added = merged.length - before;
+    toast(
+      `${isNew ? `Added ${recipe.title}` : "You already have this recipe"}. ${added ? `${added} new ${added === 1 ? "memory" : "memories"}.` : "No new memories."}`
+    );
+    location.replace(`#/recipe/${encodeURIComponent(recipe.id)}`);
+  }
+
+  function shopFor(recipes) {
+    const names = new Set(recipes.map((r) => r.title));
+    state.shopping = state.shopping.filter((i) => !names.has(i.recipe));
+    for (const r of recipes) {
+      state.shopping.push(...(r.ingredients || []).filter(Boolean).map((text) => ({ text, recipe: r.title, done: false })));
+    }
+    saveShopping();
+    location.hash = "#/shopping";
   }
 
   function addToShopping() {
@@ -552,6 +718,7 @@
             <h3>Ingredients</h3><ul>${(r.ingredients || []).map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
             ${(r.instructions || []).length ? `<h3>Instructions</h3><ol>${r.instructions.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ol>` : ""}
             ${r.notes ? `<p><em>${escapeHtml(r.notes)}</em></p>` : ""}
+            ${state.memories[r.id] ? `<h3>Family memories</h3>${state.memories[r.id].map(memoryHtml).join("")}` : ""}
           </article>`
         )
         .join("");
@@ -562,8 +729,19 @@
 
   async function importJson(file) {
     try {
-      const incoming = parseImport(await file.text(), state.recipes.map((r) => r.id));
-      if (!incoming.length) return toast("No new recipes in that file.");
+      const json = await file.text();
+      const incoming = parseImport(json, state.recipes.map((r) => r.id));
+      let remembered = 0;
+      const memories = { ...state.memories };
+      for (const [id, list] of Object.entries(JSON.parse(json).memories || {})) {
+        const merged = mergeMemories(memories[id], list);
+        remembered += merged.length - (memories[id] || []).length;
+        if (merged.length) memories[id] = merged;
+      }
+      if (remembered && saveJson(STORAGE_KEYS.memories, memories)) state.memories = memories;
+      if (!incoming.length) {
+        return toast(remembered ? `${remembered} memories imported.` : "No new recipes in that file.");
+      }
       const saved = loadJson(STORAGE_KEYS.saved, []);
       if (!saveJson(STORAGE_KEYS.saved, [...incoming, ...saved])) return;
       state.recipes.unshift(...incoming);
@@ -605,6 +783,7 @@
     const payload = {
       exported: new Date().toISOString(),
       favorites: [...state.favorites],
+      memories: state.memories,
       recipes: state.recipes.filter(matches),
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -617,7 +796,11 @@
 
   function route() {
     const match = location.hash.match(/^#\/recipe\/([^/?#]+)/);
-    if (location.hash === "#/shopping") showShopping();
+    const from = location.hash.match(/^#\/from\/([\w-]+)/);
+    updateMealLink();
+    if (from) receive(from[1]);
+    else if (location.hash === "#/shopping") showShopping();
+    else if (location.hash === "#/meal") showMeal();
     else if (match) openRecipe(decodeURIComponent(match[1]));
     else showGrid();
   }
@@ -678,6 +861,22 @@
   els.editForm?.addEventListener("submit", saveEditor);
   els.editModal?.addEventListener("click", (e) => {
     if (e.target === els.editModal) closeEditor();
+  });
+
+  window.MealView.init({
+    root: els.mealView,
+    recipes: () => state.recipes,
+    toast,
+    onShop: shopFor,
+  });
+  els.mealView.addEventListener("change", updateMealLink);
+  els.mealView.addEventListener("click", updateMealLink);
+  els.btnMeal.addEventListener("click", () => {
+    const recipe = currentRecipe();
+    window.MealView.toggle(recipe.id);
+    updateMealLink();
+    renderDetail(recipe);
+    toast(window.MealView.has(recipe.id) ? "Added. Open “Plan a meal” for the timeline." : "Removed from the meal.");
   });
 
   window.addEventListener("hashchange", route);
