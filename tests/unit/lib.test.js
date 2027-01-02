@@ -76,3 +76,19 @@ test("import skips known recipes and refuses unsafe content", () => {
   assert.deepEqual(recipes[0].ingredients, ["1 egg"]);
   assert.throws(() => lib.parseImport("{}", []));
 });
+
+test("a family link carries the recipe and its memories, and merges once", () => {
+  const recipe = { id: "pie", title: "Omi’s pie", ingredients: ["2 cups flour"], image: "data:image/png;base64,AAAA", more_images: ["/a.jpg"] };
+  const mine = [{ id: "1", note: "Every Christmas 🎄", by: "Jo", date: "1974-12-25" }];
+  const code = lib.encodeShare(recipe, mine);
+  assert.match(code, /^[\w-]+$/);
+  const back = lib.decodeShare(code);
+  assert.deepEqual([back.recipe.title, back.recipe.image, back.recipe.more_images], ["Omi’s pie", null, ["/a.jpg"]]);
+  assert.deepEqual(back.memories, mine);
+  const theirs = [...back.memories, { id: "2", note: "Less sugar", date: "2026-01-01" }];
+  const merged = lib.mergeMemories(mine, theirs);
+  assert.deepEqual(merged.map((m) => m.id), ["2", "1"]);
+  assert.equal(lib.mergeMemories(merged, theirs).length, 2);
+  assert.throws(() => lib.decodeShare(code.slice(0, 40)));
+  assert.deepEqual(lib.cleanMemories([null, { note: " " }, { note: 5, date: "x" }]).map((m) => [m.note, m.date]), [["5", ""]]);
+});

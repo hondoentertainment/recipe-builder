@@ -142,5 +142,54 @@
     return result;
   }
 
-  return { escapeHtml, slugify, uniqueId, formatAmount, scaleIngredient, mergeRecipes, shoppingListText, parseImport };
+  /** Memories of a recipe: who made it, when, and what they want remembered. */
+  function cleanMemories(list) {
+    return (Array.isArray(list) ? list : [])
+      .filter((m) => m && text(m.note).trim())
+      .slice(0, 200)
+      .map((m) => ({
+        id: text(m.id).slice(0, 60) || slugify(`${text(m.by)} ${text(m.note)}`),
+        by: text(m.by).trim().slice(0, 60),
+        date: /^\d{4}-\d{2}-\d{2}$/.test(m.date) ? m.date : "",
+        note: text(m.note).trim().slice(0, 1000),
+      }));
+  }
+
+  /** Both lists without repeats, newest first. Undated ones go last. */
+  function mergeMemories(mine, theirs) {
+    const byId = new Map([...cleanMemories(theirs), ...cleanMemories(mine)].map((m) => [m.id, m]));
+    return [...byId.values()].sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  /** A recipe and its memories as text for a link. Photos taken in the browser are too big and stay behind. */
+  function encodeShare(recipe, memories) {
+    const { id, title, description, servings, prep_time, cook_time, ingredients, instructions, notes, tags, incomplete } = recipe;
+    const site = (src) => typeof src === "string" && src.startsWith("/");
+    const data = {
+      recipes: [
+        {
+          id, title, description, servings, prep_time, cook_time, ingredients, instructions, notes, tags, incomplete,
+          image: site(recipe.image) ? recipe.image : undefined,
+          more_images: (recipe.more_images || []).filter(site),
+        },
+      ],
+      memories: cleanMemories(memories),
+    };
+    const bytes = new TextEncoder().encode(JSON.stringify(data));
+    return btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join(""))
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
+  }
+
+  /** Throws when the link is damaged. */
+  function decodeShare(code) {
+    const bytes = Uint8Array.from(atob(code.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+    const json = new TextDecoder().decode(bytes);
+    const [recipe] = parseImport(json, []);
+    if (!recipe) throw new Error("No recipe in that link");
+    return { recipe, memories: cleanMemories(JSON.parse(json).memories) };
+  }
+
+  return { cleanMemories, mergeMemories, encodeShare, decodeShare, escapeHtml, slugify, uniqueId, formatAmount, scaleIngredient, mergeRecipes, shoppingListText, parseImport };
 });

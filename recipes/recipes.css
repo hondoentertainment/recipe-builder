@@ -574,3 +574,40 @@ body:not([data-view="grid"]) .topbar-actions { display: none; }
   .site-nav, .sidebar .filter-chips { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; }
   .site-nav .nav-link, .sidebar .chip { flex: none; margin: 0; }
 }
+
+/* Meal plan */
+.meal-head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; }
+.meal-head label { display: grid; gap: 6px; font-weight: 600; max-width: 100%; }
+.meal-head select,
+.meal-head input,
+.memory-form input,
+.memory-form textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  max-width: 100%;
+}
+.meal-dishes { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0 !important; width: 100%; }
+.meal-dishes li { display: flex; align-items: center; gap: 4px; margin: 0 !important; padding: 4px 6px 4px 14px; background: var(--accent-light); border-radius: 99px; }
+.meal-start { font-size: 1.25rem; margin-bottom: 8px; }
+.meal-warn { color: #9a3412; margin: 8px 0; }
+.timeline { list-style: none; padding: 0 !important; margin: 20px 0; }
+.timeline > li { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 12px 0; margin: 0 !important; border-top: 1px solid var(--border); break-inside: avoid; }
+.timeline time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.timeline > li > div > label { display: flex; gap: 10px; cursor: pointer; }
+.timeline input[type="checkbox"] { flex: none; width: 1.2em; height: 1.2em; margin-top: 2px; accent-color: var(--accent); }
+.timeline li.done span { color: var(--muted); text-decoration: line-through; }
+.timeline li.waiting time { color: var(--muted); }
+.step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 6px 0 0 30px; color: var(--muted); font-size: 0.9rem; }
+.step-meta input { width: 5em; font: inherit; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; }
+
+/* Family memories */
+.memories { list-style: none; padding: 0 !important; }
+.memories li { position: relative; padding: 4px 48px 4px 16px; margin-bottom: 16px !important; border-left: 3px solid var(--accent); white-space: pre-line; }
+.memories .icon-btn { position: absolute; top: 0; right: 0; width: auto; }
+.memory-form { display: grid; gap: 12px; margin-top: 16px; }
+.memory-form label { display: grid; gap: 6px; font-weight: 600; }
+#memories { margin-top: 16px; }
